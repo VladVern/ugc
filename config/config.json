@@ -1,4 +1,43 @@
 {
-    "selected-preset": "",
-    "presets": []
+    "selected-preset": "EYTG243 Y24 Y24Y23YU",
+    "presets": [
+        {
+            "name": "sad asd as dasd dasd",
+            "cooldown": -1,
+            "key-open-chat": "Enter",
+            "key-input-chat": "Enter",
+            "key-close-chat": {
+                "is-close": false,
+                "key": "Enter"
+            },
+            "commands": []
+        },
+        {
+            "name": "DFSHSF ASFHAS ASFH A",
+            "cooldown": -1,
+            "key-open-chat": "Enter",
+            "key-input-chat": "Enter",
+            "key-close-chat": {
+                "is-close": false,
+                "key": "Enter"
+            },
+            "commands": []
+        },
+        {
+            "name": "EYTG243 Y24 Y24Y23YU",
+            "cooldown": -1,
+            "key-open-chat": "Enter",
+            "key-input-chat": "Enter",
+            "key-close-chat": {
+                "is-close": true,
+                "key": "NumpadSubtract"
+            },
+            "commands": [
+                {
+                    "key": "F2",
+                    "command": "asd"
+                }
+            ]
+        }
+    ]
 }

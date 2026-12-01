@@ -32,6 +32,10 @@ html {
 
     overflow-x: hidden;
 }
+button,
+input {
+    outline: none;
+}
 
 ::-webkit-scrollbar {
     width: 10px;
@@ -210,6 +214,7 @@ html {
     font-size: 20px;
     font-weight: 300;
     text-align: center;
+    text-wrap: nowrap;
 
     background-color: var(--background-selected-preset-color);
 
@@ -317,9 +322,36 @@ html {
 
     border: none;
     border-bottom: 2px solid var(--input-border-control);
-    outline: none;
 
     font-size: 15px;
+}
+
+.conf-open-edit-main-inputs label {
+    width: 22px;
+    height: 22px;
+
+    margin-right: 128px;
+
+    border: 2px solid var(--input-border-control);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.conf-open-edit-main-inputs label input {
+    display: none;
+}
+
+.conf-open-edit-main-inputs label img {
+    filter: invert(1);
+
+    width: 20px;
+    height: 20px;
+
+    transition: opacity 0.2s ease;
 }
 
 /* Edit commands */
@@ -376,7 +408,6 @@ html {
 
     border: none;
     border-bottom: 2px solid var(--input-border-control);
-    outline: none;
 
     font-size: 15px;
 }
@@ -427,6 +458,7 @@ html {
     font-size: 20px;
     font-weight: 300;
     text-align: center;
+    text-wrap: nowrap;
 
     background-color: var(--background-selected-preset-color);
 
@@ -494,4 +526,4 @@ html {
     color: rgb(7, 172, 7);
 
     cursor: pointer;
-}   
+}

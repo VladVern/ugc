@@ -165,7 +165,10 @@ function renderEditPreset() {
             <input id="inputOpen" placeholder="Open chat key" type="text">
             <input id="inputInput" placeholder="Input chat key" type="text">
             <input id="inputClose" placeholder="Close chat key" type="text">
-            <input id="inputIsClose" placeholder="Closing chat?" type="checkbox">
+            <label for="inputIsClose">
+                <input id="inputIsClose" type="checkbox">
+                <img draggable="false" src="./assets/img/check.svg" alt="Cheked">
+            </label>
         </div>
     `
 
@@ -182,15 +185,18 @@ function renderEditPreset() {
     inputKeyInput.value = preset["key-input-chat"]
     inputKeyClose.value = preset["key-close-chat"].key
     inputIsClose.checked = preset["key-close-chat"]["is-close"]
+    if (inputIsClose.checked) {
+        const img = document.querySelector('.conf-open-edit-main-inputs label img')
+        img.style.opacity = '1'
+    } else {
+        const img = document.querySelector('.conf-open-edit-main-inputs label img')
+        img.style.opacity = '0'
+    }
 
     inputName.addEventListener('change', e => {
         const newName = e.target.value.trim()
 
-        if (
-            !newName ||
-            newName.toLowerCase() === 'none' ||
-            config.presets.some(p => p !== preset && p.name === newName)
-        ) {
+        if (!newName || newName.toLowerCase() === 'none' || config.presets.some(p => p !== preset && p.name === newName)) {
             e.target.value = preset.name
             return
         }
@@ -223,6 +229,14 @@ function renderEditPreset() {
         e.target.value = e.code
     })
     inputIsClose.addEventListener('change', e => {
+        if (e.target.checked) {
+            const img = document.querySelector('.conf-open-edit-main-inputs label img')
+            img.style.opacity = '1'
+        } else {
+            const img = document.querySelector('.conf-open-edit-main-inputs label img')
+            img.style.opacity = '0'
+        }
+
         preset["key-close-chat"]["is-close"] = e.target.checked
     })
 
